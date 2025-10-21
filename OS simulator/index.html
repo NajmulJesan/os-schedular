@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Simulator - CPU Scheduling & Banker's Algorithm</title>
+    <link rel="stylesheet" href="main-style.css">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+        <div class="circle circle3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🖥️</span>
+                <span class="logo-text">OS Simulator</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="badge">Operating System Concepts</div>
+                <h1 class="hero-title">
+                    Operating System<br />
+                    <span class="gradient-text">Simulator</span>
+                </h1>
+                <p class="hero-description">
+                    Interactive visualization tool for understanding CPU Scheduling Algorithms
+                    and Banker's Algorithm for Deadlock Avoidance
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">Core Modules</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Algorithms</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Interactive</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="modules-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Choose Your Module</h2>
+                    <p class="section-description">Select a module to start learning and simulating</p>
+                </div>
+
+                <div class="modules-grid">
+                    <div class="module-card cpu-card">
+                        <div class="card-header">
+                            <div class="card-icon">⚙️</div>
+                            <div class="card-badge">Module 01</div>
+                        </div>
+                        <h3 class="card-title">CPU Scheduling</h3>
+                        <p class="card-description">
+                            Visualize and compare various CPU scheduling algorithms including FCFS,
+                            SJF, Priority, Round Robin, and more with Gantt charts and performance metrics.
+                        </p>
+                        <ul class="feature-list">
+                            <li>✓ First Come First Serve (FCFS)</li>
+                            <li>✓ Shortest Job First (SJF)</li>
+                            <li>✓ Priority Scheduling</li>
+                            <li>✓ Round Robin (RR)</li>
+                            <li>✓ Gantt Chart Visualization</li>
+                        </ul>
+                        <a href="./cpu-scheduling/index.html" class="module-btn cpu-btn">
+                            <span>Launch CPU Scheduling</span>
+                            <span class="arrow">→</span>
+                        </a>
+                    </div>
+
+                    <div class="module-card banker-card">
+                        <div class="card-header">
+                            <div class="card-icon">🏦</div>
+                            <div class="card-badge">Module 02</div>
+                        </div>
+                        <h3 class="card-title">Banker's Algorithm</h3>
+                        <p class="card-description">
+                            Understand deadlock avoidance using Banker's Algorithm. Calculate safe
+                            sequences and determine system states with interactive matrix inputs.
+                        </p>
+                        <ul class="feature-list">
+                            <li>✓ Safe State Detection</li>
+                            <li>✓ Resource Allocation</li>
+                            <li>✓ Need Matrix Calculation</li>
+                            <li>✓ Safe Sequence Generation</li>
+                            <li>✓ Deadlock Prevention</li>
+                        </ul>
+                        <a href="./bankers-algorithm/index.html" class="module-btn banker-btn">
+                            <span>Launch Banker's Algorithm</span>
+                            <span class="arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2 class="section-title">About OS Simulator</h2>
+                    <p class="about-text">
+                        This interactive Operating System Simulator is designed to help students and
+                        professionals understand core OS concepts through hands-on visualization.
+                        Built with modern web technologies, it provides an intuitive interface for
+                        exploring CPU scheduling algorithms and deadlock avoidance mechanisms.
+                    </p>
+                    <div class="tech-stack">
+                        <div class="tech-item">
+                            <span class="tech-icon">📱</span>
+                            <span>Responsive Design</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-icon">⚡</span>
+                            <span>Real-time Calculation</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-icon">🎨</span>
+                            <span>Modern UI/UX</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-icon">📊</span>
+                            <span>Visual Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Start Learning?</h2>
+                <p class="cta-description">Choose a module above and begin your OS journey</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon">🖥️</span>
+                    <span class="logo-text">OS Simulator</span>
+                </div>
+                <p class="footer-desc">Interactive Operating System Learning Tool</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Modules</h4>
+                    <a href="cpu-scheduling/index.html">CPU Scheduling</a>
+                    <a href="bankers-algorithm/index.html">Banker's Algorithm</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 OS Simulator. Educational Project.</p>
+        </div>
+    </footer>
+
+    <script src="main-script.js"></script>
+</body>
+
+</html>

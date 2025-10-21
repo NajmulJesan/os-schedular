@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator | OS Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚙️</span>
+                <span class="logo-text">CPU Scheduling Simulator</span>
+            </div>
+            <a href="../index.html" class="back-btn">
+                <span>← Back to Home</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-header">
+            <div class="badge">Operating System</div>
+            <h1 class="main-title">CPU Scheduling <span class="gradient-text">Algorithms</span></h1>
+            <p class="subtitle">Visualize and compare different CPU scheduling strategies with real-time Gantt charts
+            </p>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mode-selection">
+            <button class="mode-btn active" id="nonPeriodicBtn">
+                <span class="mode-icon">📊</span>
+                <div class="mode-content">
+                    <span class="mode-title">Non-Periodic Scheduling</span>
+                    <span class="mode-desc">FCFS, SJF, Priority, Round Robin</span>
+                </div>
+            </button>
+            <button class="mode-btn periodic" id="periodicBtn">
+                <span class="mode-icon">🔄</span>
+                <div class="mode-content">
+                    <span class="mode-title">Periodic Scheduling</span>
+                    <span class="mode-desc">EDF, Rate Monotonic</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Non-Periodic Scheduling Section -->
+        <div id="nonPeriodicSection" class="scheduling-section active">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Configuration</h3>
+                    <div class="card-icon">⚡</div>
+                </div>
+
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label for="nonPeriodicAlgorithm">Algorithm</label>
+                        <select id="nonPeriodicAlgorithm" class="select-field">
+                            <option value="fcfs">FCFS (First Come First Serve)</option>
+                            <option value="sjf_non">SJF Non-Preemptive</option>
+                            <option value="sjf_pre">SJF Preemptive (SRTF)</option>
+                            <option value="rr">Round Robin</option>
+                            <option value="priority_non">Priority Non-Preemptive</option>
+                            <option value="priority_pre">Priority Preemptive</option>
+                        </select>
+                    </div>
+
+                    <div id="quantumSection" class="input-group hidden">
+                        <label for="quantum">Time Quantum</label>
+                        <input type="number" id="quantum" class="input-field" min="1" value="2">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="numProcessesNonPeriodic">Number of Processes</label>
+                        <input type="number" id="numProcessesNonPeriodic" class="input-field" min="1" max="20"
+                            value="3">
+                    </div>
+
+                    <div class="input-group">
+                        <button id="generateInputsNonPeriodic" class="primary-btn">
+                            <span>Generate Inputs</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="processInputsNonPeriodic" class="process-inputs-container"></div>
+
+            <div class="action-buttons">
+                <button id="simulateNonPeriodic" class="btn-simulate">
+                    <span>▶ Run Simulation</span>
+                </button>
+                <button id="clearNonPeriodic" class="btn-clear">
+                    <span>🔄 Reset</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Periodic Scheduling Section -->
+        <div id="periodicSection" class="scheduling-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Configuration</h3>
+                    <div class="card-icon">🔄</div>
+                </div>
+
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label for="periodicAlgorithm">Algorithm</label>
+                        <select id="periodicAlgorithm" class="select-field">
+                            <option value="edf">EDF (Earliest Deadline First)</option>
+                            <option value="rms">RMS (Rate Monotonic Scheduling)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="simTime">Simulation Time</label>
+                        <input type="number" id="simTime" class="input-field" min="1" value="20">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="numProcessesPeriodic">Number of Tasks</label>
+                        <input type="number" id="numProcessesPeriodic" class="input-field" min="1" max="10" value="3">
+                    </div>
+
+                    <div class="input-group">
+                        <button id="generateInputsPeriodic" class="primary-btn">
+                            <span>Generate Inputs</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="processInputsPeriodic" class="process-inputs-container"></div>
+
+            <div class="action-buttons">
+                <button id="simulatePeriodic" class="btn-simulate">
+                    <span>▶ Run Simulation</span>
+                </button>
+                <button id="clearPeriodic" class="btn-clear">
+                    <span>🔄 Reset</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results-section">
+            <div class="card gantt-card">
+                <div class="card-header">
+                    <h3>Gantt Chart</h3>
+                    <div class="card-icon">📊</div>
+                </div>
+                <div class="gantt-container">
+                    <div id="ganttChart" class="gantt-chart"></div>
+                    <div id="ganttLabels" class="gantt-labels"></div>
+                </div>
+            </div>
+
+            <div class="card results-card">
+                <div class="card-header">
+                    <h3>Performance Metrics</h3>
+                    <div class="card-icon">📈</div>
+                </div>
+
+                <div class="table-container">
+                    <table id="resultsTable" class="results-table">
+                        <thead>
+                            <tr id="tableHeader">
+                                <th>Process</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Priority</th>
+                                <th>Completion Time</th>
+                                <th>Turnaround Time</th>
+                                <th>Waiting Time</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div id="averages" class="averages-section"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

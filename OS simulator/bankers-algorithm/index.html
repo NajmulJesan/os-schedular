@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker's Algorithm | Deadlock Avoidance</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🏦</span>
+                <span class="logo-text">Banker's Algorithm</span>
+            </div>
+            <div class="nav-links">
+                <a href="#calculator" class="nav-link">Calculator</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#docs" class="nav-link">Docs</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Deadlock Avoidance<br />
+                    <span class="gradient-text">Made Simple</span>
+                </h1>
+                <p class="hero-description">
+                    Visualize and understand the Banker's Algorithm for safe resource allocation in operating systems.
+                </p>
+                <a href="#calculator" class="cta-button">
+                    Get Started
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Algorithm Calculator</h2>
+                    <p class="section-description">Input your system state and check for safe sequences</p>
+                </div>
+
+                <div class="input-card">
+                    <div class="input-group">
+                        <label for="numProcesses">Number of Processes</label>
+                        <input type="number" id="numProcesses" min="1" max="10" value="5" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="numResources">Number of Resource Types</label>
+                        <input type="number" id="numResources" min="1" max="10" value="3" class="input-field">
+                    </div>
+                    <button id="generateBtn" class="generate-btn">Generate Tables</button>
+                </div>
+
+                <div id="tablesContainer" class="tables-container"></div>
+
+                <div class="action-buttons">
+                    <button id="calculateBtn" class="primary-btn">
+                        <span>Calculate Safe Sequence</span>
+                    </button>
+                    <button id="resetBtn" class="secondary-btn">Reset</button>
+                </div>
+
+                <div id="resultContainer" class="result-container"></div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="card-icon">🛡️</div>
+                        <h3>Safe State Detection</h3>
+                        <p>Determines if the system is in a safe state and prevents deadlocks before they occur.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">📊</div>
+                        <h3>Visual Analysis</h3>
+                        <p>Clear visualization of allocation, need, and available resources for better understanding.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Instant Results</h3>
+                        <p>Real-time calculation of safe sequences with step-by-step execution details.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 Banker's Algorithm Simulator</p>
+            <p class="footer-desc">Educational tool for understanding deadlock avoidance</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
